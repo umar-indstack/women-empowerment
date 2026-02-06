@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SheRise | Women Empowerment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #7c3aed;
+  --purple-dark: #5b21b6;
+  --purple-soft: #ede9fe;
+  --bg: #faf5ff;
+  --white: #ffffff;
+  --text: #1e1b4b;
+  --muted: #6b7280;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { overflow-x: hidden; scroll-behavior: smooth; }
+body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+
+header { background: var(--white); box-shadow: 0 4px 20px rgba(124,58,237,0.08); position: sticky; top: 0; z-index: 1000; min-height: 64px; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; min-height: 64px; }
+.logo { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--purple); text-decoration: none; }
+.nav { display: flex; align-items: center; gap: 6px; list-style: none; }
+.nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 14px; border-radius: 10px; transition: color 0.2s, background 0.2s; }
+.nav a:hover { color: var(--purple); background: var(--purple-soft); }
+.nav-mobile-cta { display: none; list-style: none; }
+.header-cta { flex-shrink: 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; background: var(--purple); color: var(--white); border: none; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+.btn:hover { background: var(--purple-dark); transform: translateY(-2px); }
+.menu-btn { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; background: var(--bg); border: 1px solid #e9d5ff; border-radius: 10px; cursor: pointer; padding: 10px; }
+.menu-btn span { display: block; width: 20px; height: 2px; background: var(--text); transition: transform 0.2s, opacity 0.2s; }
+.menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn.active span:nth-child(2) { opacity: 0; }
+.menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Full-bleed hero: background image + overlay, centered text */
+.hero { position: relative; min-height: 85vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 24px 80px; }
+.hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=80') center/cover no-repeat; }
+.hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(124,58,237,0.85) 0%, rgba(91,33,182,0.75) 100%); }
+.hero .wrap { position: relative; z-index: 2; max-width: 720px; }
+.hero .tag { font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.95); margin-bottom: 20px; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(42px, 6vw, 58px); font-weight: 700; line-height: 1.15; margin-bottom: 24px; color: var(--white); }
+.hero p { font-size: 18px; color: rgba(255,255,255,0.95); margin-bottom: 32px; line-height: 1.75; }
+.hero .btn { background: var(--white); color: var(--purple); }
+.hero .btn:hover { background: var(--purple-soft); color: var(--purple-dark); }
+
+/* Programs: alternating full-width rows (image / text flip) */
+.program-row { display: grid; grid-template-columns: 1fr 1fr; min-height: 360px; }
+.program-row.reverse { direction: rtl; }
+.program-row.reverse > * { direction: ltr; }
+.program-row .prog-img { background: var(--purple-soft); }
+.program-row .prog-img img { width: 100%; height: 100%; object-fit: cover; }
+.program-row .prog-text { padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; background: var(--white); }
+.program-row .prog-text .icon { font-size: 42px; margin-bottom: 16px; }
+.program-row .prog-text h3 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--text); margin-bottom: 14px; }
+.program-row .prog-text p { font-size: 16px; color: var(--muted); line-height: 1.7; }
+
+/* Two testimonial cards side by side */
+.stories { padding: 80px 0; background: var(--bg); }
+.stories h2 { font-family: 'Playfair Display', serif; font-size: clamp(34px, 4vw, 44px); font-weight: 700; color: var(--text); margin-bottom: 48px; text-align: center; }
+.story-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 900px; margin: 0 auto; }
+.story-card { background: var(--white); padding: 40px 36px; border-radius: 20px; box-shadow: 0 8px 32px rgba(124,58,237,0.1); border-left: 6px solid var(--purple); display: flex; gap: 24px; align-items: flex-start; }
+.story-card .story-avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 3px solid var(--purple-soft); }
+.story-card .quote { font-size: 16px; color: var(--text); line-height: 1.75; font-style: italic; margin-bottom: 24px; }
+.story-card .name { font-weight: 700; color: var(--purple); margin-bottom: 6px; }
+.story-card .role { font-size: 14px; color: var(--muted); }
+
+/* Journey: vertical timeline (dots + line on left) */
+.journey { padding: 80px 0; background: var(--white); }
+.journey h2 { font-family: 'Playfair Display', serif; font-size: clamp(34px, 4vw, 44px); font-weight: 700; color: var(--text); margin-bottom: 48px; text-align: center; }
+.timeline { max-width: 600px; margin: 0 auto; }
+.timeline-item { position: relative; padding-left: 56px; padding-bottom: 40px; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before { content: ''; position: absolute; left: 15px; top: 12px; bottom: -40px; width: 2px; background: #e9d5ff; }
+.timeline-item:last-child::before { display: none; }
+.timeline-dot { position: absolute; left: 0; top: 0; width: 32px; height: 32px; background: var(--purple); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+.timeline-item h3 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.timeline-item p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+
+/* FAQ: two-column grid (unchanged structure, different from trust's accordion) */
+.faq { padding: 80px 0; background: var(--bg); }
+.faq h2 { font-family: 'Playfair Display', serif; font-size: clamp(34px, 4vw, 44px); font-weight: 700; color: var(--text); margin-bottom: 40px; text-align: center; }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; max-width: 880px; margin: 0 auto; }
+.faq-item { background: var(--white); padding: 24px 28px; border-radius: 16px; border: 2px solid transparent; transition: border-color 0.2s; box-shadow: 0 2px 12px rgba(124,58,237,0.06); }
+.faq-item:hover { border-color: var(--purple-soft); }
+.faq-item h4 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+.faq-item p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+
+.cta-sec { background: var(--purple); color: var(--white); padding: 80px 0; text-align: center; }
+.cta-sec h2 { font-family: 'Playfair Display', serif; font-size: clamp(34px, 4vw, 44px); font-weight: 700; margin-bottom: 14px; }
+.cta-sec p { font-size: 17px; opacity: 0.95; margin-bottom: 28px; }
+.cta-sec .btn { background: var(--white); color: var(--purple); }
+.cta-sec .btn:hover { background: var(--purple-soft); color: var(--purple-dark); }
+
+footer { background: var(--text); color: var(--white); padding: 56px 32px 24px; }
+.footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+.footer .logo { color: var(--white); font-size: 22px; }
+.footer p { color: rgba(255,255,255,0.85); font-size: 15px; line-height: 1.6; margin: 0; max-width: 320px; }
+.footer-links { display: flex; gap: 28px; }
+.footer-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 15px; }
+.footer-links a:hover { color: var(--purple-soft); }
+.footer .copy { width: 100%; text-align: center; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.2); font-size: 13px; color: rgba(255,255,255,0.5); }
+
+@media (max-width: 1024px) {
+  .program-row, .program-row.reverse { grid-template-columns: 1fr; direction: ltr; min-height: auto; }
+  .program-row .prog-text { padding: 40px 28px; }
+  .program-row .prog-img { min-height: 280px; }
+  .story-cards { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .footer .wrap { flex-direction: column; text-align: center; }
+  .footer p { max-width: none; }
+}
+@media (max-width: 768px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .hero { min-height: 75vh; padding: 100px 20px 60px; }
+  .program-row .prog-img { min-height: 240px; }
+  .nav { position: fixed; top: 0; left: -100%; width: min(300px, 85vw); height: 100vh; background: var(--white); flex-direction: column; align-items: stretch; padding: 80px 24px 24px; gap: 8px; transition: left 0.3s; z-index: 999; box-shadow: 4px 0 24px rgba(0,0,0,0.1); }
+  .nav.active { left: 0; }
+  .nav a { padding: 14px 16px; }
+  .nav-mobile-cta { display: block; margin-top: 16px; padding-top: 16px; border-top: 1px solid #e9d5ff; }
+  .nav-mobile-cta .btn { width: 100%; }
+  .header-cta { display: none; }
+  .menu-btn { display: flex; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="#home" class="logo">SheRise</a>
+    <ul class="nav" id="nav">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#stories">Stories</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Join</a></li>
+      <li class="nav-mobile-cta"><a class="btn" href="#contact">Join Us</a></li>
+    </ul>
+    <div class="header-cta"><a class="btn" href="#contact">Join Us</a></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="wrap">
+      <p class="tag">Women Empowerment</p>
+      <h1>Rise. Lead. Thrive.</h1>
+      <p>We equip women with skills, networks, and confidence — through training, mentorship, and safe spaces. Because when women rise, communities transform.</p>
+      <a class="btn" href="#programs">Our Programs</a>
+    </div>
+  </section>
+
+  <section id="programs">
+    <div class="program-row">
+      <div class="prog-img">
+        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=80" alt="Livelihood and skills">
+      </div>
+      <div class="prog-text">
+        <span class="icon">💼</span>
+        <h3>Livelihood &amp; Skills</h3>
+        <p>Vocational training, digital literacy, and entrepreneurship workshops. We help women earn, save, and grow their own businesses.</p>
+      </div>
+    </div>
+    <div class="program-row reverse">
+      <div class="prog-img">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="Leadership">
+      </div>
+      <div class="prog-text">
+        <span class="icon">🎓</span>
+        <h3>Leadership &amp; Mentorship</h3>
+        <p>Mentorship circles, public speaking, and leadership modules. We build confidence and readiness for decision-making roles.</p>
+      </div>
+    </div>
+    <div class="program-row">
+      <div class="prog-img">
+        <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=800&q=80" alt="Community">
+      </div>
+      <div class="prog-text">
+        <span class="icon">🤝</span>
+        <h3>Community &amp; Rights</h3>
+        <p>Safe spaces, legal literacy, health awareness, and alumnae networks. No one rises alone — we grow together.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stories" id="stories">
+    <div class="wrap">
+      <h2>Voices of SheRise</h2>
+      <div class="story-cards">
+        <div class="story-card">
+          <img class="story-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&q=80" alt="Priya M.">
+          <div>
+            <p class="quote">"I joined the livelihood programme with no idea I could run a business. Today I employ three other women. SheRise didn't just train me — they believed in me."</p>
+            <div class="name">Priya M.</div>
+            <div class="role">Entrepreneur, Batch 2023</div>
+          </div>
+        </div>
+        <div class="story-card">
+          <img class="story-avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&q=80" alt="Anita K.">
+          <div>
+            <p class="quote">"The mentorship circle gave me the push to apply for a leadership role. I got it. This is what sisterhood does — it lifts you up."</p>
+            <div class="name">Anita K.</div>
+            <div class="role">Manager, Corporate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="journey" id="process">
+    <div class="wrap">
+      <h2>Your Journey with SheRise</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">1</div>
+          <h3>Register</h3>
+          <p>Fill the form or visit a centre. Tell us your goals — livelihood, leadership, or both. We'll suggest a programme that fits.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">2</div>
+          <h3>Join a Programme</h3>
+          <p>Attend training, workshops, or mentorship. All programmes are free for selected participants. We provide materials and refreshments.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">3</div>
+          <h3>Grow &amp; Connect</h3>
+          <p>Build skills and join our network. Many alumnae become mentors or start their own initiatives. You're part of the sisterhood for life.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>Are programmes really free?</h4>
+          <p>Yes. All our training and mentorship are free for selected participants. We're funded by grants and donations.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What age group do you serve?</h4>
+          <p>Most programmes are for women 18+. Some youth leadership modules include 16+. Contact us for details.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Can I become a mentor?</h4>
+          <p>Yes. We look for women with professional or lived experience. Mentors commit to a few hours per month. Apply through our Join page.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Where are you based?</h4>
+          <p>We run centres in multiple cities and also offer some hybrid programmes. Check the programme page or write to us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-sec" id="contact">
+    <div class="wrap">
+      <h2>Join the Movement</h2>
+      <p>Participant, mentor, or partner — there's a place for you.</p>
+      <a class="btn" href="#contact">Join Us</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <a href="#home" class="logo">SheRise</a>
+      <p>Women empowerment through skills, leadership, and community. Rise. Lead. Thrive.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#programs">Programs</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <span style="color: rgba(255,255,255,0.85);">📧 hello@sherise.org</span>
+    </div>
+    <p class="copy">&copy; 2026 SheRise. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var menuBtn = document.getElementById('menuBtn');
+  var nav = document.getElementById('nav');
+  if (menuBtn && nav) {
+    function closeMenu() { menuBtn.classList.remove('active'); nav.classList.remove('active'); document.body.style.overflow = ''; }
+    menuBtn.addEventListener('click', function() {
+      menuBtn.classList.toggle('active');
+      nav.classList.toggle('active');
+      document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+    });
+    nav.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeMenu); });
+  }
+});
+</script>
+</body>
+</html>
